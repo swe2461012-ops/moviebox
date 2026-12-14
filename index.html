@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieBox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="MovieBox нүүр">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1 2v3h3V5H6Zm5 0v3h3V5h-3Zm5 0v3h2V5h-2ZM6 10v9h12v-9H6Z"/></svg>
+      </span>
+      <span>Movie<span>Box</span></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a class="active" href="#home">НҮҮР</a>
+      <a href="#movies">Кинонууд</a>
+      <a href="#categories">Төрлүүд</a>
+      <button class="nav-link" id="favoritesNav" type="button">Дуртай <span class="nav-count" id="favoriteCount">0</span></button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button search-toggle" id="searchToggle" type="button" aria-label="Хайх">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      </button>
+      <button class="login-button" id="loginButton" type="button">Нэвтрэх</button>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Цэс">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content">
+        <span class="hero-kicker">САНАЛ БОЛГОХ КИНО</span>
+        <h1>The Silent Sea</h1>
+        <div class="hero-meta">
+          <span class="rating"><b>★</b> 8.5</span>
+          <span>2025</span>
+          <span>2 цаг 14 мин</span>
+          <span class="quality">4K</span>
+        </div>
+        <p>Сарны нууцлаг хөлөг онгоцноос амьд үлдсэн багийнхан дэлхийн ирээдүйг өөрчлөх нууцыг судална.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="featuredWatch" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+            Үзэх
+          </button>
+          <button class="glass-button" id="featuredFavorite" type="button" aria-label="Дуртай кинонд нэмэх">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.3 13A5.2 5.2 0 0 1 12 6.1 5.2 5.2 0 0 1 19.7 13Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-slider" aria-label="Онцлох кинонууд">
+        <button class="slider-dot active" data-slide="0" aria-label="Нэг"></button>
+        <button class="slider-dot" data-slide="1" aria-label="Хоёр"></button>
+        <button class="slider-dot" data-slide="2" aria-label="Гурван"></button>
+      </div>
+    </section>
+
+    <section class="catalog" id="movies">
+      <div class="search-wrap" id="searchWrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="searchInput" type="search" placeholder="Киноны нэрээр хайх..." autocomplete="off">
+      </div>
+
+      <div class="catalog-heading">
+        <div>
+          <span class="section-eyebrow">САНАЛ БОЛГОХ</span>
+          <h2>Онцлох кинонууд</h2>
+        </div>
+        <a href="#movies">Бүгдийг харах <span>→</span></a>
+      </div>
+
+      <div class="category-row" id="categories" aria-label="Киноны төрөл">
+        <button class="category active" type="button" data-category="Бүгд">Бүгд</button>
+        <button class="category" type="button" data-category="Action">Action</button>
+        <button class="category" type="button" data-category="Drama">Drama</button>
+        <button class="category" type="button" data-category="Comedy">Comedy</button>
+        <button class="category" type="button" data-category="Horror">Horror</button>
+        <button class="category" type="button" data-category="Sci-Fi">Sci-Fi</button>
+      </div>
+
+      <div class="movie-grid" id="movieGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>Тохирох кино олдсонгүй.</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="movieModal" hidden>
+    <article class="movie-modal">
+      <button class="modal-close" type="button" data-close="movieModal" aria-label="Хаах">×</button>
+      <div class="modal-poster" id="modalPoster"></div>
+      <div class="modal-info">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+        <p id="modalDescription"></p>
+        <div class="modal-actions">
+          <button class="primary-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+            Үзэх
+          </button>
+          <button class="outline-button" id="modalFavorite" type="button">♡ Дуртайд нэмэх</button>
+        </div>
+        <div class="review-box">
+          <h3>Сэтгэгдэл</h3>
+          <div class="stars" id="reviewStars" aria-label="Үнэлгээ">
+            <button type="button" data-rating="1">★</button>
+            <button type="button" data-rating="2">★</button>
+            <button type="button" data-rating="3">★</button>
+            <button type="button" data-rating="4">★</button>
+            <button type="button" data-rating="5">★</button>
+          </div>
+          <form id="reviewForm">
+            <input type="text" id="reviewName" placeholder="Таны нэр" required>
+            <textarea id="reviewText" placeholder="Сэтгэгдэлээ бичнэ үү..." required></textarea>
+            <button class="outline-button" type="submit">Илгээх</button>
+          </form>
+          <div id="reviewList"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <article class="login-modal">
+      <button class="modal-close" type="button" data-close="loginModal" aria-label="Хаах">×</button>
+      <span class="brand-mark large">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1 2v3h3V5H6Zm5 0v3h3V5h-3Zm5 0v3h2V5h-2ZM6 10v9h12v-9H6Z"/></svg>
+      </span>
+      <h2>MovieBox-д тавтай морил</h2>
+      <p>Киноны ертөнцөд нэвтэрнэ үү</p>
+      <form id="loginForm">
+        <input type="email" placeholder="И-мэйл" required>
+        <input type="password" placeholder="Нууц үг" required>
+        <button class="primary-button" type="submit">Нэвтрэх</button>
+      </form>
+    </article>
+  </div>
+
+  <script>
+    const movies = [
+      { id: 1, title: "Dune: Part Two", category: "Sci-Fi", year: "2024", duration: "2h 46m", rating: "8.8", poster: "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg", description: "Пол Атреидэс эзэнтэй газарт мөргөлдөөнөөс хамгаалахын тулд түүний ирээдүйг өөрчилнө." },
+      { id: 2, title: "Oppenheimer", category: "Drama", year: "2023", duration: "3h", rating: "8.1", poster: "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg", description: "Атомын бөмбөг хөгжүүлэхэд гол үүрэг гүйцэтгэсэн эрдэмтэн Ж. Роберт Оппенгеймерийн түүх." },
+      { id: 3, title: "The Batman", category: "Action", year: "2022", duration: "2h 57m", rating: "7.8", poster: "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg", description: "Бэтмен хотын хамгийн хорлох гэмт хэрэгтэнг илрүүлэх эрэлд эрэлхийлнэ." },
+      { id: 4, title: "John Wick 4", category: "Action", year: "2023", duration: "2h 49m", rating: "7.7", poster: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg", description: "Жон Уик Өндөр ширээний дэргэдэх эрх мэдлийг өөрийн эсрэг эргүүлэв." },
+      { id: 5, title: "Poor Things", category: "Comedy", year: "2023", duration: "2h 21m", rating: "7.8", poster: "https://image.tmdb.org/t/p/w500/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg", description: "Гэнэтийн шинжлэх ухааны туршилтаар шинээр төрөлсөн эмэгтэй ертөнцийг олж мэднэ." },
+      { id: 6, title: "The Quiet Place", category: "Horror", year: "2024", duration: "1h 39m", rating: "7.2", poster: "https://image.tmdb.org/t/p/w500/hUu9zyZmDd8VZegKi1iK1Vk0RYS.jpg", description: "Нью-Йорк хотын тэнгэр орчмын аймшигт амьтдаас амьдаар үлдэх тулаан." },
+      { id: 7, title: "Interstellar", category: "Sci-Fi", year: "2014", duration: "2h 49m", rating: "8.7", poster: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg", description: "Хүний төрөлхийн ирээдүйг хамгаалах гэж сансрын баг нэгэн мессийг эхлүүлнэ." },
+      { id: 8, title: "The Holdovers", category: "Comedy", year: "2023", duration: "2h 13m", rating: "7.9", poster: "https://image.tmdb.org/t/p/w500/VHSzNBTwxV8vh7wylo7O9CLdac.jpg", description: "Зун амраагүй багш, залуу сурагч болон буцдаг хоолны ажилтан хатуужсэн өвлийг хамт өнгөрүүлнэ." }
+    ];
+
+    const grid = document.getElementById("movieGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const favorites = new Set();
+    let activeCategory = "Бүгд";
+    let selectedMovie = null;
+    let reviewRating = 0;
+
+    function renderMovies() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = movies.filter(movie =>
+        (activeCategory === "Бүгд" || movie.category === activeCategory) &&
+        movie.title.toLowerCase().includes(query)
+      );
+
+      grid.innerHTML = filtered.map(movie => `
+        <article class="movie-card" data-id="${movie.id}">
+          <div class="poster-wrap">
+            <img src="${movie.poster}" alt="${movie.title}" loading="lazy">
+            <button class="favorite-button ${favorites.has(movie.id) ? "active" : ""}" type="button" data-favorite="${movie.id}" aria-label="${favorites.has(movie.id) ? "Дуртайгаас хасах" : "Дуртайд нэмэх"}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.3 13A5.2 5.2 0 0 1 12 6.1 5.2 5.2 0 0 1 19.7 13Z"/></svg>
+            </button>
+            <button class="card-play" type="button" data-open="${movie.id}" aria-label="${movie.title} дэлгэрэнгүй">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+            </button>
+            <span class="card-rating">★ ${movie.rating}</span>
+          </div>
+          <div class="card-info">
+            <h3>${movie.title}</h3>
+            <p>${movie.category} <span>•</span> ${movie.year}</p>
+          </div>
+        </article>
+      `).join("");
+      emptyState.hidden = filtered.length !== 0;
+      document.getElementById("favoriteCount").textContent = favorites.size;
+    }
+
+    function openMovie(id) {
+      selectedMovie = movies.find(movie => movie.id === id);
+      if (!selectedMovie) return;
+      document.getElementById("modalPoster").style.backgroundImage = `linear-gradient(180deg, transparent 55%, rgba(8,11,18,.95)), url('${selectedMovie.poster}')`;
+      document.getElementById("modalCategory").textContent = selectedMovie.category;
+      document.getElementById("modalTitle").textContent = selectedMovie.title;
+      document.getElementById("modalMeta").innerHTML = `<span>★ ${selectedMovie.rating}</span><span>${selectedMovie.year}</span><span>${selectedMovie.duration}</span>`;
+      document.getElementById("modalDescription").textContent = selectedMovie.description;
+      const modalFavorite = document.getElementById("modalFavorite");
+      modalFavorite.textContent = favorites.has(id) ? "♥ Дуртайд нэмэгдсэн" : "♡ Дуртайд нэмэх";
+      document.getElementById("movieModal").hidden = false;
+      document.body.classList.add("modal-open");
+    }
+
+    grid.addEventListener("click", event => {
+      const favoriteButton = event.target.closest("[data-favorite]");
+      const openButton = event.target.closest("[data-open]");
+      if (favoriteButton) {
+        event.stopPropagation();
+        const id = Number(favoriteButton.dataset.favorite);
+        favorites.has(id) ? favorites.delete(id) : favorites.add(id);
+        renderMovies();
+      } else if (openButton) {
+        openMovie(Number(openButton.dataset.open));
+      } else {
+        const card = event.target.closest(".movie-card");
+        if (card) openMovie(Number(card.dataset.id));
+      }
+    });
+
+    document.querySelectorAll(".category").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector(".category.active").classList.remove("active");
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+        renderMovies();
+      });
+    });
+
+    searchInput.addEventListener("input", renderMovies);
+    document.getElementById("searchToggle").addEventListener("click", () => {
+      document.getElementById("searchWrap").classList.toggle("visible");
+      searchInput.focus();
+    });
+
+    document.getElementById("menuButton").addEventListener("click", () => {
+      document.getElementById("nav").classList.toggle("open");
+    });
+
+    document.querySelectorAll("[data-close]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById(button.dataset.close).hidden = true;
+        document.body.classList.remove("modal-open");
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", event => {
+        if (event.target === backdrop) {
+          backdrop.hidden = true;
+          document.body.classList.remove("modal-open");
+        }
+      });
+    });
+
+    document.getElementById("modalFavorite").addEventListener("click", () => {
+      if (!selectedMovie) return;
+      favorites.has(selectedMovie.id) ? favorites.delete(selectedMovie.id) : favorites.add(selectedMovie.id);
+      document.getElementById("modalFavorite").textContent = favorites.has(selectedMovie.id) ? "♥ Дуртайд нэмэгдсэн" : "♡ Дуртайд нэмэх";
+      renderMovies();
+    });
+
+    document.getElementById("featuredWatch").addEventListener("click", () => openMovie(1));
+    document.getElementById("featuredFavorite").addEventListener("click", event => {
+      favorites.has(1) ? favorites.delete(1) : favorites.add(1);
+      event.currentTarget.classList.toggle("active", favorites.has(1));
+      renderMovies();
+    });
+
+    document.getElementById("loginButton").addEventListener("click", () => {
+      document.getElementById("loginModal").hidden = false;
+      document.body.classList.add("modal-open");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("loginModal").hidden = true;
+      document.body.classList.remove("modal-open");
+      document.getElementById("loginButton").textContent = "Профайл";
+    });
+
+    document.getElementById("reviewStars").addEventListener("click", event => {
+      const button = event.target.closest("[data-rating]");
+      if (!button) return;
+      reviewRating = Number(button.dataset.rating);
+      document.querySelectorAll("#reviewStars button").forEach(star => {
+        star.classList.toggle("active", Number(star.dataset.rating) <= reviewRating);
+      });
+    });
+
+    document.getElementById("reviewForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("reviewName").value.trim();
+      const text = document.getElementById("reviewText").value.trim();
+      if (!name || !text) return;
+      const item = document.createElement("div");
+      item.className = "review-item";
+      item.innerHTML = `<strong>${name}</strong><span>${"★".repeat(reviewRating || 5)}</span><p>${text}</p>`;
+      document.getElementById("reviewList").prepend(item);
+      event.currentTarget.reset();
+      reviewRating = 0;
+      document.querySelectorAll("#reviewStars button").forEach(star => star.classList.remove("active"));
+    });
+
+    document.querySelectorAll(".slider-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        document.querySelector(".slider-dot.active").classList.remove("active");
+        dot.classList.add("active");
+      });
+    });
+
+    renderMovies();
+  </script>
+</body>
+</html>
